@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntelliDesk | Choose Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <section class="welcome-section">
+            <h1>Welcome to IntelliDesk</h1>
+            <p>Select your portal to continue.</p>
+        </section>
+
+        <section class="ticket-form-section">
+
+            <h2>Choose Your Portal</h2>
+
+            <div class="portal-options">
+
+                <a href="{{ url_for('auth.employee_login') }}" class="portal-card">
+                    <h2>Employee Portal</h2>
+                    <p>Report IT issues and track your support tickets.</p>
+                    <span>Employee Login →</span>
+                </a>
+
+                <a href="{{ url_for('auth.engineer_login') }}" class="portal-card">
+                    <h2>Engineer Portal</h2>
+                    <p>Manage incoming incidents and resolve IT issues.</p>
+                    <span>Engineer Login →</span>
+                </a>
+                
+                <div class="portal-card">
+                <h2>Administrator</h2>
+                <p>Manage users, tickets and support operations.</p>
+                 <a href="{{ url_for('auth.admin_login') }}">
+                 <button type="button">Admin Login</button>
+                 </a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

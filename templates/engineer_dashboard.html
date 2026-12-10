@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntelliDesk | Engineer Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>IntelliDesk</h2>
+
+    <div>
+        <span>Engineer: {{ current_user.name }}</span>
+
+        <form method="POST"
+              action="{{ url_for('auth.logout') }}"
+              style="display: inline;">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <button type="submit" class="logout-btn">Logout</button>
+
+        </form>
+    </div>
+</nav>
+
+<main class="container">
+
+    <section class="welcome-section">
+        <h1>Engineer Dashboard</h1>
+        <p>Monitor incoming incidents and manage your assigned tickets.</p>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- All Incoming Tickets -->
+
+    <section class="ticket-list-section">
+
+        <h2>All Incoming Tickets</h2>
+
+        {% if all_tickets %}
+
+            {% for ticket in all_tickets %}
+
+                <div class="ticket-card">
+
+                    <h3>#{{ ticket.id }} — {{ ticket.title }}</h3>
+
+                    <p>{{ ticket.description }}</p>
+
+                    <div class="ticket-details">
+                        <span>Category: {{ ticket.category }}</span>
+                        <span>Priority: {{ ticket.priority }}</span>
+                        <span>Status: {{ ticket.status }}</span>
+                    </div>
+
+                    {% if ticket.assigned_to is none and ticket.status != "Resolved" %}
+
+                        <form method="POST"
+                              action="{{ url_for('engineer.accept_ticket', ticket_id=ticket.id) }}">
+
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                            <button type="submit">Accept Ticket</button>
+
+                        </form>
+
+                    {% elif ticket.assigned_to == current_user.id %}
+
+                        <p><strong>Assigned to you</strong></p>
+
+                    {% else %}
+
+                        <p><strong>Already assigned or resolved</strong></p>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="empty-message">No incoming tickets available.</p>
+
+        {% endif %}
+
+    </section>
+
+    <!-- My Assigned Tickets -->
+
+    <section class="ticket-list-section">
+
+        <h2>My Assigned Tickets</h2>
+
+        {% if my_tickets %}
+
+            {% for ticket in my_tickets %}
+
+                <div class="ticket-card">
+
+                    <h3>#{{ ticket.id }} — {{ ticket.title }}</h3>
+
+                    <p>{{ ticket.description }}</p>
+
+                    <div class="ticket-details">
+                        <span>Category: {{ ticket.category }}</span>
+                        <span>Priority: {{ ticket.priority }}</span>
+                        <span>Status: {{ ticket.status }}</span>
+                    </div>
+
+                    {% if ticket.status != "Resolved" %}
+
+                        <form method="POST"
+                              action="{{ url_for('engineer.update_ticket', ticket_id=ticket.id) }}">
+
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                            <label>Update Status</label>
+
+                            <select name="status" required>
+                                <option value="In Progress"
+                                    {% if ticket.status == "In Progress" %}selected{% endif %}>
+                                    In Progress
+                                </option>
+
+                                <option value="Resolved">
+                                    Resolved
+                                </option>
+                            </select>
+
+                            <label>Resolution Notes</label>
+
+                            <textarea
+                                name="resolution_notes"
+                                placeholder="Explain how you solved the issue..."
+                            ></textarea>
+
+                            <button type="submit">Update Ticket</button>
+
+                        </form>
+
+                    {% else %}
+
+                        <p><strong>Resolution Notes:</strong></p>
+                        <p>{{ ticket.resolution_notes }}</p>
+                        <p><strong>Ticket Resolved</strong></p>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="empty-message">
+                You don't have any assigned tickets yet.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+</body>
+</html>

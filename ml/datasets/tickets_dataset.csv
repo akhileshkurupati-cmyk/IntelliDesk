@@ -1,0 +1,321 @@
+description,category
+My laptop is not turning on,Hardware
+My computer screen is blank,Hardware
+Keyboard keys are not working,Hardware
+My mouse is not responding,Hardware
+Laptop battery is draining quickly,Hardware
+Printer is not printing documents,Hardware
+My monitor is flickering,Hardware
+Computer is overheating,Hardware
+WiFi is disconnected,Network
+Internet connection is very slow,Network
+Unable to connect to office network,Network
+Network keeps disconnecting,Network
+VPN connection is failing,Network
+Cannot access company server,Network
+Internet is not working,Network
+Website is not loading,Network
+Application keeps crashing,Software
+Unable to install software,Software
+My application is running slowly,Software
+Software shows an error message,Software
+Cannot open PDF files,Software
+Windows update failed,Software
+Application freezes frequently,Software
+Program is not responding,Software
+Forgot my password,Account/Access
+Unable to login to my account,Account/Access
+My account is locked,Account/Access
+Access denied to company portal,Account/Access
+Need permission to access a folder,Account/Access
+Unable to reset password,Account/Access
+Cannot access my email account,Account/Access
+Login credentials are not working,Account/Access
+Laptop refuses to start after charging,Hardware
+My laptop fan is making unusual noise,Hardware
+The computer shuts down unexpectedly,Hardware
+External hard drive is not detected,Hardware
+My webcam is not working during meetings,Hardware
+The laptop charging port is damaged,Hardware
+Headphones are not detected by my computer,Hardware
+My desktop computer keeps restarting,Hardware
+Unable to connect to company WiFi,Network
+The network connection is unstable,Network
+Our office internet keeps dropping,Network
+VPN is unable to establish a connection,Network
+The company website cannot be reached,Network
+Network latency is very high,Network
+Cannot connect to the shared network drive,Network
+DNS server is not responding,Network
+Excel crashes when opening a spreadsheet,Software
+Unable to update the installed application,Software
+The browser keeps freezing,Software
+My computer displays a software compatibility error,Software
+The application installation is failing,Software
+Unable to save changes in the application,Software
+The software takes too long to load,Software
+An error appears when launching the program,Software
+My company account login is blocked,Account/Access
+I need access to the HR portal,Account/Access
+Unable to authenticate using my credentials,Account/Access
+My corporate email password has expired,Account/Access
+I cannot access my employee dashboard,Account/Access
+Please grant me access to the finance folder,Account/Access
+Two factor authentication is not working,Account/Access
+I need permission to access company resources,Account/Access
+My laptop is overheating during normal usage,Hardware
+The laptop fan is making a loud grinding noise,Hardware
+My desktop computer keeps restarting unexpectedly,Hardware
+The monitor displays a flickering screen,Hardware
+My laptop battery is not charging,Hardware
+The keyboard is typing incorrect characters,Hardware
+The mouse pointer is moving randomly,Hardware
+My computer freezes when opening applications,Hardware
+The laptop screen has vertical lines,Hardware
+My desktop is not detecting the monitor,Hardware
+The USB ports are not recognizing devices,Hardware
+My laptop shuts down when unplugged,Hardware
+The printer is showing a hardware error,Hardware
+My computer is making unusual clicking sounds,Hardware
+The laptop touchpad is not responding,Hardware
+My external hard drive is not detected,Hardware
+The webcam is not working on my laptop,Hardware
+My laptop speakers produce distorted sound,Hardware
+The computer takes too long to start,Hardware
+The laptop screen brightness cannot be adjusted,Hardware
+My desktop power button is not responding,Hardware
+The laptop charger connection is loose,Hardware
+My computer is showing a blue screen error,Hardware
+The RAM upgrade is not being detected,Hardware
+The laptop hinge is damaged,Hardware
+My system becomes extremely hot while charging,Hardware
+The monitor suddenly turns black,Hardware
+My laptop keyboard stopped working completely,Hardware
+The computer is not detecting the graphics card,Hardware
+The system makes a beeping sound during startup,Hardware
+My laptop battery drains within one hour,Hardware
+The computer shuts down during heavy tasks,Hardware
+My microphone hardware is not detected,Hardware
+The laptop camera produces a black image,Hardware
+My desktop USB keyboard disconnects randomly,Hardware
+The monitor displays an unsupported resolution,Hardware
+My laptop charging indicator keeps blinking,Hardware
+The computer does not power on after shutdown,Hardware
+My system fan has stopped spinning,Hardware
+The external monitor is displaying no signal,Hardware
+My laptop screen is physically cracked,Hardware
+The printer paper feed mechanism is jammed,Hardware
+My desktop is making a continuous buzzing noise,Hardware
+The laptop trackpad buttons are stuck,Hardware
+My computer cannot detect newly installed RAM,Hardware
+The system becomes unresponsive after a few minutes,Hardware
+My laptop display has unusual color distortion,Hardware
+The desktop power supply appears to have failed,Hardware
+My keyboard disconnects intermittently,Hardware
+The laptop battery is swollen,Hardware
+My computer USB ports are damaged,Hardware
+The laptop screen flickers when moved,Hardware
+My system does not recognize the docking station,Hardware
+The desktop keeps shutting down unexpectedly,Hardware
+My laptop fan runs continuously at high speed,Hardware
+The monitor power light is on but no display appears,Hardware
+The computer has a damaged Ethernet port,Hardware
+My laptop does not recognize the built-in camera,Hardware
+The system speaker is not producing any sound,Hardware
+My laptop power adapter is overheating,Hardware
+The desktop fails to start after a power interruption,Hardware
+My computer has a faulty keyboard connection,Hardware
+The laptop display brightness changes randomly,Hardware
+The printer is not responding to hardware commands,Hardware
+I cannot connect to the office WiFi,Network
+The internet connection keeps disconnecting,Network
+The company network is extremely slow,Network
+VPN connection fails when working remotely,Network
+I cannot access internal company websites,Network
+The network cable is not detecting a connection,Network
+DNS lookup is failing on my computer,Network
+The office WiFi signal is very weak,Network
+The internet stops working every few minutes,Network
+I cannot connect to the shared network drive,Network
+The router keeps restarting unexpectedly,Network
+Network latency is very high during meetings,Network
+My computer cannot obtain an IP address,Network
+The VPN disconnects whenever I transfer files,Network
+The office network is unavailable,Network
+I cannot access the company intranet,Network
+The wireless adapter is not detecting networks,Network
+Internet connectivity is intermittent,Network
+The network printer cannot be reached,Network
+The firewall is blocking a required connection,Network
+Remote desktop connection is failing,Network
+The WiFi password is not being accepted,Network
+Network speed drops significantly during working hours,Network
+The Ethernet connection shows unidentified network,Network
+I cannot access the internal database server,Network
+The VPN authentication succeeds but no internet works,Network
+The network connection is limited,Network
+My computer frequently loses WiFi connectivity,Network
+The DNS server is not responding,Network
+The office router is not distributing IP addresses,Network
+File transfers over the network are very slow,Network
+I cannot connect to the corporate VPN,Network
+The network switch is not responding,Network
+Internet access is unavailable on my workstation,Network
+The wireless network disappears randomly,Network
+I cannot reach the company application server,Network
+The network connection times out frequently,Network
+My workstation cannot access shared folders,Network
+The VPN client shows connection failed,Network
+The WiFi keeps disconnecting during video calls,Network
+The network gateway is unreachable,Network
+I cannot ping other computers on the LAN,Network
+The office internet is completely down,Network
+The proxy server is refusing connections,Network
+My computer connects to WiFi without internet access,Network
+The network bandwidth is insufficient for meetings,Network
+The remote office network is unreachable,Network
+The router configuration is preventing internet access,Network
+The connection to the mail server keeps timing out,Network
+My laptop cannot connect to the guest network,Network
+The network adapter reports limited connectivity,Network
+The internet connection is unstable after restarting the router,Network
+I cannot access websites hosted inside the company network,Network
+The VPN tunnel is not being established,Network
+The office network has frequent packet loss,Network
+The DHCP server is not assigning addresses,Network
+My computer cannot resolve internal hostnames,Network
+The network connection is very slow after login,Network
+The WiFi authentication process keeps failing,Network
+The branch office cannot communicate with headquarters,Network
+The network connection drops when using VPN,Network
+My workstation cannot connect to the file server,Network
+The internet gateway is not responding,Network
+The network connection is unavailable after an update,Network
+Microsoft Excel crashes whenever I open a workbook,Software
+The company application fails to launch,Software
+I cannot install the required software,Software
+The application freezes during startup,Software
+My browser keeps crashing unexpectedly,Software
+The software update installation failed,Software
+The PDF reader is not opening documents,Software
+The application displays an unexpected error,Software
+I cannot save files in the editing software,Software
+The desktop application is running very slowly,Software
+The software license activation failed,Software
+Microsoft Word crashes when saving documents,Software
+The application is not responding,Software
+The antivirus software is showing an error,Software
+I cannot uninstall an outdated application,Software
+The database client crashes when connecting,Software
+The software installation is stuck,Software
+The application update keeps failing,Software
+My browser extensions are not loading,Software
+The application displays corrupted output,Software
+The email client crashes when opening attachments,Software
+The software reports a missing dependency,Software
+The application cannot connect to its database,Software
+The program closes immediately after launching,Software
+The video conferencing application has stopped working,Software
+I cannot print documents from the application,Software
+The software is showing an invalid configuration error,Software
+My development environment is not starting,Software
+The application consumes excessive memory,Software
+The installer reports an incompatible version,Software
+The software becomes unresponsive while processing files,Software
+The application shortcut is not working,Software
+The program displays a runtime exception,Software
+The application is missing required components,Software
+My spreadsheet formulas are not calculating,Software
+The software update requires administrator permissions,Software
+The application fails after the latest update,Software
+The browser displays an unsupported plugin error,Software
+The desktop software cannot export reports,Software
+The application crashes when uploading files,Software
+My code editor is not recognizing installed extensions,Software
+The software configuration is not being saved,Software
+The application shows a blank screen after startup,Software
+The PDF software cannot merge documents,Software
+The installation wizard closes unexpectedly,Software
+The application reports an expired license,Software
+My presentation software freezes while editing slides,Software
+The application cannot open a supported file format,Software
+The software service fails to start,Software
+The program is displaying incorrect results,Software
+The application keeps requesting an update,Software
+My database management software is not launching,Software
+The application cannot generate reports,Software
+The software is incompatible with the operating system,Software
+The installer cannot find the required package,Software
+The application crashes while saving changes,Software
+My browser cannot download files,Software
+The application is stuck on the loading screen,Software
+The software displays a missing DLL error,Software
+The application cannot connect to the license server,Software
+The program stops responding during startup,Software
+My antivirus update is failing,Software
+The application does not support the current file version,Software
+The software cannot complete its installation,Software
+I forgot my company account password,Account/Access
+My employee account has been locked,Account/Access
+I cannot log in to the company portal,Account/Access
+My account authentication keeps failing,Account/Access
+I need access to the finance department folder,Account/Access
+My password reset link is not working,Account/Access
+I cannot access my corporate email account,Account/Access
+My multi-factor authentication code is rejected,Account/Access
+My account has been disabled unexpectedly,Account/Access
+I need permission to access a shared document,Account/Access
+The login page says my credentials are invalid,Account/Access
+I cannot access the HR management system,Account/Access
+My employee account is showing unauthorized access,Account/Access
+I need administrator permission to access a folder,Account/Access
+My company account password has expired,Account/Access
+I cannot authenticate using the authenticator application,Account/Access
+My access request is still pending,Account/Access
+I cannot sign in after changing my password,Account/Access
+My account does not have permission to open a report,Account/Access
+The single sign-on login is failing,Account/Access
+I need access to the project management portal,Account/Access
+My email account has been suspended,Account/Access
+The system keeps asking me to log in again,Account/Access
+I cannot access the payroll application,Account/Access
+My account is not appearing in the employee directory,Account/Access
+The password reset email never arrived,Account/Access
+I am unable to access the internal dashboard,Account/Access
+My login session expires immediately,Account/Access
+I need permission to access the engineering repository,Account/Access
+The authentication server rejected my login,Account/Access
+My account is locked after multiple login attempts,Account/Access
+I cannot access the company attendance portal,Account/Access
+My user role does not allow access to required features,Account/Access
+I need access to the shared team folder,Account/Access
+The two-factor authentication process is not working,Account/Access
+My corporate account is showing an access denied error,Account/Access
+I cannot log in using my employee ID,Account/Access
+The system says my account does not exist,Account/Access
+I need permission to install approved software,Account/Access
+My account password is not being accepted,Account/Access
+I cannot access the customer management portal,Account/Access
+My login credentials work on one system but not another,Account/Access
+The account verification code has expired,Account/Access
+I need access to the company VPN account,Account/Access
+My user account was disabled by the system,Account/Access
+I cannot access confidential project documents,Account/Access
+The identity provider is rejecting my credentials,Account/Access
+My account requires additional verification,Account/Access
+I need access to the shared finance drive,Account/Access
+The company portal says my session is unauthorized,Account/Access
+My employee login is failing after an account update,Account/Access
+I cannot access the internal ticketing system,Account/Access
+The password policy prevents me from updating my password,Account/Access
+My account is missing the required application permissions,Account/Access
+I need access to the software development portal,Account/Access
+My authentication token is no longer valid,Account/Access
+The company email login keeps redirecting to the sign-in page,Account/Access
+I cannot access the employee benefits portal,Account/Access
+My account is not authorized to view this dashboard,Account/Access
+I need permission to access a restricted folder,Account/Access
+The login system is rejecting my new password,Account/Access
+My account cannot access the assigned project workspace,Account/Access
+The single sign-on session is not being recognized,Account/Access
+I cannot access the company resource management portal,Account/Access

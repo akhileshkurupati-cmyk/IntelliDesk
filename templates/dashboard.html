@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntelliDesk | Employee Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>IntelliDesk</h2>
+
+        <div>
+            <span>Welcome, {{ current_user.name }}</span>
+
+            <form method="POST"
+                  action="{{ url_for('auth.logout') }}"
+                  style="display: inline;">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <button type="submit" class="logout-btn">Logout</button>
+
+            </form>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="welcome-section">
+            <h1>Employee Dashboard</h1>
+            <p>Report IT issues and track your support requests.</p>
+        </section>
+
+        <section class="ticket-form-section">
+            <h2>Create a Support Ticket</h2>
+
+            <form action="{{ url_for('tickets.create_ticket') }}" method="POST">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label>Issue Title</label>
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Example: Wi-Fi is not working"
+                    maxlength="200"
+                    required
+                >
+
+                <label>Describe Your Issue</label>
+                <textarea
+                    name="description"
+                    placeholder="Explain the problem in detail..."
+                    required
+                ></textarea>
+
+                <label>Category</label>
+                <select name="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Network">Network</option>
+                    <option value="Hardware">Hardware</option>
+                    <option value="Software">Software</option>
+                    <option value="Account/Access">Account / Access</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label>Priority</label>
+                <select name="priority" required>
+                    <option value="">Select Priority</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    <option value="Critical">Critical</option>
+                </select>
+
+                <button type="submit">Submit Ticket</button>
+
+            </form>
+        </section>
+
+        <section class="ticket-list-section">
+            <h2>My Support Tickets</h2>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if similar_tickets %}
+
+                    <div class="ticket-card">
+
+                        <h2>🤖 IntelliDesk – Similar Incident Detection</h2>
+
+                        <p>
+                            We found some historically similar incidents
+                            that may help resolve your issue.
+                        </p>
+
+                        {% for ticket in similar_tickets %}
+
+                            <div class="ticket-card">
+
+                                <h3>{{ ticket.title }}</h3>
+
+                                <p><strong>Ticket ID:</strong> {{ ticket.id }}</p>
+
+                                <p><strong>Description:</strong>
+                                    {{ ticket.description }}
+                                </p>
+
+                                <p><strong>Category:</strong>
+                                    {{ ticket.category }}
+                                </p>
+
+                                <p><strong>Priority:</strong>
+                                    {{ ticket.priority }}
+                                </p>
+
+                                <p><strong>Status:</strong>
+                                    {{ ticket.status }}
+                                </p>
+
+                                <p><strong>Similarity:</strong>
+                                    {{ ticket.similarity }}%
+                                </p>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+                {% for category, message in messages %}
+                    <div class="message {{ category }}">{{ message }}</div>
+                {% endfor %}
+
+            {% endwith %}
+
+            {% if tickets %}
+
+                <div class="ticket-list">
+
+                    {% for ticket in tickets %}
+
+                        <div class="ticket-card">
+
+                            <h3>#{{ ticket.id }} — {{ ticket.title }}</h3>
+
+                            <p>{{ ticket.description }}</p>
+
+                            <div class="ticket-details">
+                                <span>Category: {{ ticket.category }}</span>
+                                <span>Priority: {{ ticket.priority }}</span>
+                                <span>Status: {{ ticket.status }}</span>
+                            </div>
+
+                            <small>
+                                Submitted: {{ ticket.created_at.strftime('%d-%m-%Y %H:%M') }}
+                            </small>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p class="empty-message">
+                    You haven't submitted any support tickets yet.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</body>
+</html>

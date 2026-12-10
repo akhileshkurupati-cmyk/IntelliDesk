@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | IntelliDesk</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        .sla-box {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            background: #f5f5f5;
+            border-left: 5px solid #777;
+        }
+
+        .sla-within { border-left-color: #28a745; }
+        .sla-risk { border-left-color: #ffc107; }
+        .sla-breached { border-left-color: #dc3545; }
+        .sla-resolved { border-left-color: #007bff; }
+
+        .escalation-section {
+            margin: 25px 0;
+            padding: 20px;
+            border-radius: 8px;
+            background: #fff3cd;
+        }
+
+        .escalation-card {
+            background: white;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 6px;
+            border-left: 5px solid #ffc107;
+        }
+
+        .escalation-breached { border-left-color: #dc3545; }
+
+        .escalation-clear {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .analytics-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            min-width: 0;
+        }
+
+        .chart-card h3 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+        }
+
+        .performance-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+
+        .performance-table th,
+        .performance-table td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        .performance-table th {
+            background: #eaf0f8;
+        }
+
+        .performance-section {
+            margin: 25px 0;
+        }
+
+        .engineer-form {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .engineer-form input[type="text"],
+        .engineer-form input[type="email"],
+        .engineer-form input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+
+        .skill-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .skill-options label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>IntelliDesk | Admin</h2>
+
+    <form method="POST"
+          action="{{ url_for('auth.logout') }}"
+          style="display: inline;">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <button type="submit" class="logout-btn">Logout</button>
+
+    </form>
+</nav>
+
+<main class="container">
+
+    <h1>Admin Dashboard</h1>
+    <p>Welcome, {{ current_user.name }}!</p>
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>Total Tickets</h3>
+            <h2>{{ total_tickets }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Open Tickets</h3>
+            <h2>{{ open_tickets }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>In Progress</h3>
+            <h2>{{ in_progress_tickets }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Resolved</h3>
+            <h2>{{ resolved_tickets }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Employees</h3>
+            <h2>{{ total_employees }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Engineers</h3>
+            <h2>{{ total_engineers }}</h2>
+        </div>
+
+    </div>
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="flash {{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <hr>
+
+    <!-- TICKET ANALYTICS -->
+
+    <h2>📊 Ticket Analytics</h2>
+    <p>Visual overview of support tickets in IntelliDesk.</p>
+
+    <div class="analytics-container">
+
+        <div class="chart-card">
+            <h3>Tickets by Category</h3>
+            <div class="chart-wrapper">
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Tickets by Priority</h3>
+            <div class="chart-wrapper">
+                <canvas id="priorityChart"></canvas>
+            </div>
+        </div>
+
+   </div>
+
+    <hr>
+
+    <!-- ENGINEER PERFORMANCE -->    </div>
+
+    {% include "partials/ticket_insights.html" %}
+
+    <hr>
+
+    <!-- ENGINEER PERFORMANCE -->
+
+    <section class="performance-section">
+
+        <h2>👨‍💻 Engineer Performance Analytics</h2>
+
+        <p>
+            Overview of assigned tickets, resolved tickets,
+            pending workload and resolution rates.
+        </p>
+
+        <table class="performance-table">
+
+            <tr>
+                <th>Engineer</th>
+                <th>Total Assigned</th>
+                <th>Resolved</th>
+                <th>Pending</th>
+                <th>Resolution Rate</th>
+            </tr>
+
+            {% for engineer in engineer_performance %}
+
+            <tr>
+                <td>{{ engineer.engineer_name }}</td>
+                <td>{{ engineer.total_assigned }}</td>
+                <td>{{ engineer.resolved }}</td>
+                <td>{{ engineer.pending }}</td>
+                <td>{{ engineer.resolution_rate }}%</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="5">No engineers registered yet.</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <div class="chart-card">
+            <h3>Engineer Workload Comparison</h3>
+            <div class="chart-wrapper">
+                <canvas id="engineerChart"></canvas>
+            </div>
+        </div>
+
+    </section>
+
+    <hr>
+
+    <!-- ENGINEER MANAGEMENT -->
+
+    <section class="engineer-form">
+
+        <h2>➕ Add New Engineer</h2>
+
+        <p>Create an engineer account and assign their technical skills.</p>
+
+      <form method="POST" action="{{ url_for('admin.create_engineer') }}">
+
+    <!-- CSRF Security Token -->
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label>Engineer Name</label>
+    <input
+        type="text"
+        name="name"
+        placeholder="Enter engineer name"
+        required
+    >
+
+    <label>Email Address</label>
+    <input
+        type="email"
+        name="email"
+        placeholder="Enter engineer email"
+        required
+    >
+
+    <label>Password</label>
+    <input
+        type="password"
+        name="password"
+        placeholder="Minimum 8 characters"
+        minlength="8"
+        required
+    >
+
+    <h4>Select Technical Skills</h4>
+
+    <div class="skill-options">
+
+        <label>
+            <input type="checkbox" name="skills" value="Hardware">
+            Hardware
+        </label>
+
+        <label>
+            <input type="checkbox" name="skills" value="Network">
+            Network
+        </label>
+
+        <label>
+            <input type="checkbox" name="skills" value="Software">
+            Software
+        </label>
+
+        <label>
+            <input type="checkbox" name="skills" value="Account/Access">
+            Account/Access
+        </label>
+
+    </div>
+
+    <button type="submit">Create Engineer Account</button>
+
+</form>
+
+    </section>
+
+    <hr>
+
+    <!-- SLA ESCALATION ALERTS -->
+
+    <div class="escalation-section">
+
+        <h2>🚨 SLA Escalation Alerts</h2>
+
+        {% if escalation_alerts %}
+
+            <p>
+                Attention required for
+                <strong>{{ escalation_alerts|length }}</strong>
+                ticket(s).
+            </p>
+
+            {% for alert in escalation_alerts %}
+
+                <div class="escalation-card
+                    {% if alert.status == 'Breached' %}
+                        escalation-breached
+                    {% endif %}
+                ">
+
+                    <h3>
+                        Ticket #{{ alert.ticket_id }} -
+                        {{ alert.title }}
+                    </h3>
+
+                    <p><strong>Priority:</strong> {{ alert.priority }}</p>
+
+                    <p>
+                        <strong>Escalation Status:</strong>
+
+                        {% if alert.status == "At Risk" %}
+                            🟠 At Risk
+                        {% else %}
+                            🔴 SLA Breached
+                        {% endif %}
+                    </p>
+
+                    <p>
+                        <strong>Remaining Hours:</strong>
+                        {{ alert.remaining_hours }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="escalation-clear">
+                ✅ No tickets currently require SLA escalation.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <hr>
+
+    <!-- REGISTERED USERS -->
+
+    <h2>All Registered Users</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+        </tr>
+
+        {% for user in users %}
+
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.role }}</td>
+        </tr>
+
+        {% endfor %}
+    </table>
+
+    <hr>
+
+    <!-- SUPPORT TICKETS -->
+
+    <h2>All Support Tickets</h2>
+
+    {% for ticket in tickets %}
+
+    <div class="ticket-card">
+
+        <h3>#{{ ticket.id }} - {{ ticket.title }}</h3>
+
+        <p>{{ ticket.description }}</p>
+
+        <p><strong>Category:</strong> {{ ticket.category }}</p>
+        <p><strong>Priority:</strong> {{ ticket.priority }}</p>
+        <p><strong>Status:</strong> {{ ticket.status }}</p>
+
+        <p>
+            <strong>Submitted by:</strong>
+
+            {% for user in users %}
+                {% if user.id == ticket.user_id %}
+                    {{ user.name }}
+                {% endif %}
+            {% endfor %}
+        </p>
+
+        <p>
+            <strong>Assigned Engineer:</strong>
+
+            {% if ticket.assigned_to %}
+
+                {% for engineer in engineers %}
+                    {% if engineer.id == ticket.assigned_to %}
+                        {{ engineer.name }}
+                    {% endif %}
+                {% endfor %}
+
+            {% else %}
+                Not assigned
+            {% endif %}
+        </p>
+
+        <!-- AI ENGINEER RECOMMENDATION -->
+
+        {% if ticket.id in engineer_recommendations %}
+
+        <div class="recommendation-box">
+
+            <h4>🤖 AI Engineer Recommendation</h4>
+
+            {% if engineer_recommendations[ticket.id] %}
+
+                {% for engineer in engineer_recommendations[ticket.id] %}
+
+                    <p>
+                        <strong>{{ loop.index }}.</strong>
+                        {{ engineer.engineer_name }}
+                        — Active Tickets: {{ engineer.workload }}
+
+                        {% if loop.first %}
+                            ⭐ Recommended
+                        {% endif %}
+                    </p>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>No engineer with matching technical skills found.</p>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+        <!-- SLA MONITORING -->
+
+        {% if ticket.id in sla_results %}
+
+        <div class="sla-box
+            {% if sla_results[ticket.id].sla_status == 'Within SLA' %}
+                sla-within
+            {% elif sla_results[ticket.id].sla_status == 'At Risk' %}
+                sla-risk
+            {% elif sla_results[ticket.id].sla_status == 'Breached' %}
+                sla-breached
+            {% else %}
+                sla-resolved
+            {% endif %}
+        ">
+
+            <h4>⏱ SLA Monitoring</h4>
+
+            <p>
+                <strong>SLA Status:</strong>
+
+                {% if sla_results[ticket.id].sla_status == "Within SLA" %}
+                    🟢 Within SLA
+                {% elif sla_results[ticket.id].sla_status == "At Risk" %}
+                    🟠 At Risk
+                {% elif sla_results[ticket.id].sla_status == "Breached" %}
+                    🔴 SLA Breached
+                {% else %}
+                    ✅ Resolved
+                {% endif %}
+            </p>
+
+            {% if sla_results[ticket.id].sla_status != "Resolved" %}
+
+                <p>
+                    <strong>Time Remaining:</strong>
+                    {{ sla_results[ticket.id].remaining_hours }} hours
+                </p>
+
+                <p>
+                    <strong>SLA Target:</strong>
+                    {{ sla_results[ticket.id].sla_hours }} hours
+                </p>
+
+                <p>
+                    <strong>Deadline:</strong>
+                    {{ sla_results[ticket.id].deadline.strftime("%d-%m-%Y %H:%M") }}
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+        <!-- ASSIGN TICKET -->
+
+        {% if ticket.status != "Resolved" %}
+
+       <form method="POST"
+      action="{{ url_for('admin.assign_ticket', ticket_id=ticket.id) }}">
+
+    <!-- CSRF Security Token -->
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label>Assign to Engineer:</label>
+
+    <select name="engineer_id" required>
+        <option value="">Select Engineer</option>
+
+        {% for engineer in engineers %}
+
+        <option value="{{ engineer.id }}">
+            {{ engineer.name }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <button type="submit">Assign Ticket</button>
+
+</form>
+
+        {% endif %}
+
+    </div>
+
+    {% else %}
+
+        <p>No tickets available.</p>
+
+    {% endfor %}
+
+</main>
+
+<!-- CHART.JS -->
+
+<script>
+
+    const categoryLabels = {{ category_counts.keys() | list | tojson }};
+    const categoryValues = {{ category_counts.values() | list | tojson }};
+
+    const priorityLabels = {{ priority_counts.keys() | list | tojson }};
+    const priorityValues = {{ priority_counts.values() | list | tojson }};
+
+    const engineerLabels = {{ engineer_performance | map(attribute='engineer_name') | list | tojson }};
+    const engineerResolved = {{ engineer_performance | map(attribute='resolved') | list | tojson }};
+    const engineerPending = {{ engineer_performance | map(attribute='pending') | list | tojson }};
+
+    new Chart(document.getElementById("categoryChart"), {
+        type: "bar",
+        data: {
+            labels: categoryLabels,
+            datasets: [{
+                label: "Number of Tickets",
+                data: categoryValues,
+                backgroundColor: [
+                    "#3498db", "#2ecc71", "#9b59b6", "#f39c12", "#95a5a6"
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { precision: 0 }
+                }
+            }
+        }
+    });
+
+    new Chart(document.getElementById("priorityChart"), {
+        type: "doughnut",
+        data: {
+            labels: priorityLabels,
+            datasets: [{
+                label: "Number of Tickets",
+                data: priorityValues,
+                backgroundColor: [
+                    "#e74c3c", "#e67e22", "#f1c40f", "#2ecc71"
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+    new Chart(document.getElementById("engineerChart"), {
+        type: "bar",
+        data: {
+            labels: engineerLabels,
+            datasets: [
+                {
+                    label: "Resolved Tickets",
+                    data: engineerResolved,
+                    backgroundColor: "#2ecc71"
+                },
+                {
+                    label: "Pending Tickets",
+                    data: engineerPending,
+                    backgroundColor: "#e67e22"
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { precision: 0 }
+                }
+            }
+        }
+    });
+
+</script>
+
+</body>
+</html>

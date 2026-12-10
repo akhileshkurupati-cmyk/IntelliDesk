@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntelliDesk | Employee Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<main class="container">
+    <section class="ticket-form-section">
+        <h1>Employee Portal</h1>
+        <p>Login to report and track your IT support requests.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <!-- CSRF Security Token -->
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label>Email Address</label>
+            <input type="email" name="email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <button type="submit">Employee Login</button>
+        </form>
+
+        <p>New employee? <a href="{{ url_for('auth.register') }}">Register here</a></p>
+        <p><a href="{{ url_for('home') }}">Back to Portal Selection</a></p>
+    </section>
+</main>
+
+</body>
+</html>

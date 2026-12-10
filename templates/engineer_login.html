@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntelliDesk | Engineer Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<main class="container">
+    <section class="ticket-form-section">
+        <h1>Engineer Portal</h1>
+        <p>Login to manage and resolve IT incidents.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <!-- CSRF Security Token -->
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label>Engineer Email</label>
+            <input type="email" name="email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <button type="submit">Engineer Login</button>
+        </form>
+
+        <p>Access is provided by the IntelliDesk administrator.</p>
+        <p><a href="{{ url_for('home') }}">Back to Portal Selection</a></p>
+    </section>
+</main>
+
+</body>
+</html>
